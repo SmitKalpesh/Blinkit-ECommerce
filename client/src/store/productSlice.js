@@ -1,0 +1,27 @@
+import {createSlice} from "@reduxjs/toolkit"
+
+const initialValue={
+    allCategory:[],
+    loadingCategory:false,
+    allSubCategory:[],
+    product:[]
+}
+
+const productSlice=createSlice({
+    name: "product",
+    initialState:initialValue,
+    reducers:{
+        setAllCategory:(state,action)=>{
+            state.allCategory=[...action.payload]
+        },
+        setloadingCategory:(state,action)=>{
+            state.loadingCategory=action.payload
+        },
+        setAllSubCategory:(state,action)=>{
+            state.allSubCategory=[...action.payload]
+        }
+    }
+})
+
+export const {setAllCategory,setAllSubCategory,setloadingCategory} = productSlice.actions
+export default productSlice.reducer
